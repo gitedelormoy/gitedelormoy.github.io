@@ -21,7 +21,10 @@ export default function HeroSection() {
     <section className="relative min-h-[100dvh] overflow-hidden">
       {/* Remplacement du div background par une vraie balise img optimisée SEO */}
       <img
-        src="https://res.cloudinary.com/dpgmwola2/image/upload/q_auto/f_auto/v1775496829/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--4-min_ks62ta.jpg"
+        src="https://res.cloudinary.com/dpgmwola2/image/upload/q_auto,f_auto,c_limit,w_1600/v1775496829/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--4-min_ks62ta.jpg"
+        srcSet="https://res.cloudinary.com/dpgmwola2/image/upload/q_auto,f_auto,c_limit,w_800/v1775496829/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--4-min_ks62ta.jpg 800w, https://res.cloudinary.com/dpgmwola2/image/upload/q_auto,f_auto,c_limit,w_1200/v1775496829/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--4-min_ks62ta.jpg 1200w, https://res.cloudinary.com/dpgmwola2/image/upload/q_auto,f_auto,c_limit,w_1600/v1775496829/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--4-min_ks62ta.jpg 1600w, https://res.cloudinary.com/dpgmwola2/image/upload/q_auto,f_auto,c_limit,w_2000/v1775496829/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--4-min_ks62ta.jpg 2000w"
+        sizes="100vw"
+        fetchpriority="high"
         alt="Intérieur chaleureux et salon lumineux du Gîte de l'Ormoy, location de vacances 4 étoiles dans le Cher"
         className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
       />
