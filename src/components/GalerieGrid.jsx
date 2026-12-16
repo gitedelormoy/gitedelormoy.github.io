@@ -21,6 +21,10 @@ const images = [
   { src: "https://res.cloudinary.com/dpgmwola2/image/upload/q_auto/f_auto/v1775496818/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--17-min_vdtfyt.jpg", alt: "Vue du domaine" },
 ];
 
+// Variante Cloudinary à la largeur demandée (sans agrandir l'original)
+const cld = (src, w) => src.replace('/q_auto/f_auto/', `/q_auto,f_auto,c_limit,w_${w}/`);
+const GRID_WIDTHS = [480, 800, 1200];
+
 export default function GalerieGrid() {
   const [selected, setSelected] = useState(null);
   const selectedIdx = selected !== null ? images.findIndex(i => i.src === selected.src) : -1;
@@ -56,7 +60,9 @@ export default function GalerieGrid() {
         {images.map((img, i) => (
           <div key={i} className="gallery-item" onClick={() => setSelected(img)}>
             <img
-              src={img.src}
+              src={cld(img.src, 800)}
+              srcSet={GRID_WIDTHS.map(w => `${cld(img.src, w)} ${w}w`).join(', ')}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               alt={img.alt}
               loading={i < 6 ? 'eager' : 'lazy'}
               decoding="async"
@@ -77,7 +83,7 @@ export default function GalerieGrid() {
           <div className="lightbox-counter">{selectedIdx + 1} / {images.length}</div>
           <button className="lightbox-prev" onClick={prev}><ChevronLeft size={32} /></button>
           <img
-            src={selected.src}
+            src={cld(selected.src, 1600)}
             alt={selected.alt}
             className="lightbox-img"
             onClick={e => e.stopPropagation()}

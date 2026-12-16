@@ -10,9 +10,11 @@ export interface Props {
 const {
   title,
   description = "Gîte 4 étoiles en Sologne, près de Vierzon et Bourges. Climatisé, 3 chambres, 6 personnes. Réservez votre séjour.",
-  image = "https://res.cloudinary.com/dpgmwola2/image/upload/v1775496846/Extrtiot_gjxge4.png"
+  image = "https://res.cloudinary.com/dpgmwola2/image/upload/q_auto,f_jpg,c_fill,w_1200,h_630/v1775496846/Extrtiot_gjxge4.png"
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Bouton « Réserver » fixe sur mobile, sauf sur la page de réservation elle-même
+const showStickyCta = !Astro.url.pathname.startsWith('/reserver');
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -64,8 +66,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dpgmwola2/image/upload/v1785775632/gite-de-l-ormoy-logo-big-Icon_gp9vcy.png" />
-    <link rel="apple-touch-icon" href="https://res.cloudinary.com/dpgmwola2/image/upload/v1785775632/gite-de-l-ormoy-logo-big-Icon_gp9vcy.png" />
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dpgmwola2/image/upload/w_96/v1785775632/gite-de-l-ormoy-logo-big-Icon_gp9vcy.png" />
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/dpgmwola2/image/upload/w_180/v1785775632/gite-de-l-ormoy-logo-big-Icon_gp9vcy.png" />
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SWKC99L4BC"></script>
@@ -82,5 +84,54 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+
+    {showStickyCta && (
+      <a
+        id="sticky-cta"
+        href="/reserver"
+        class="md:hidden fixed inset-x-4 z-40 py-3.5 rounded-full bg-primary text-primary-foreground text-center font-body font-medium text-sm tracking-wide shadow-lg transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+        style="bottom: calc(1rem + env(safe-area-inset-bottom));"
+      >
+        Réserver
+      </a>
+    )}
+
+    <script is:inline>
+      // Carte Google Maps chargée seulement au clic
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-map-src]');
+        if (!btn) return;
+        var iframe = document.createElement('iframe');
+        iframe.src = btn.getAttribute('data-map-src');
+        iframe.title = btn.getAttribute('data-map-title') || 'Carte';
+        iframe.className = 'w-full h-full';
+        iframe.style.border = '0';
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+        btn.replaceWith(iframe);
+      });
+
+      // Bouton « Réserver » mobile : visible après le haut de page, masqué au pied de page
+      (function () {
+        var cta = document.getElementById('sticky-cta');
+        if (!cta) return;
+        var footerVisible = false;
+        function update() {
+          var show = window.scrollY > 400 && !footerVisible;
+          cta.classList.toggle('opacity-0', !show);
+          cta.classList.toggle('translate-y-4', !show);
+          cta.classList.toggle('pointer-events-none', !show);
+        }
+        var footer = document.querySelector('footer');
+        if (footer && 'IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            footerVisible = entries[0].isIntersecting;
+            update();
+          }).observe(footer);
+        }
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+      })();
+    </script>
   </body>
 </html>

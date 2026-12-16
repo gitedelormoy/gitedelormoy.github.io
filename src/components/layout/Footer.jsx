@@ -24,8 +24,9 @@ export default function Footer() {
               Un havre de paix où le charme champêtre rencontre le confort moderne.
             </p>
             <img
-              src="https://res.cloudinary.com/dpgmwola2/image/upload/q_auto/f_auto/v1775572279/Plaque-Meuble_tourisme4_2023_ig6d7e.png"
+              src="https://res.cloudinary.com/dpgmwola2/image/upload/q_auto,f_auto,w_400/v1775572279/Plaque-Meuble_tourisme4_2023_ig6d7e.png"
               alt="Meublé de tourisme 4 étoiles — Atout France"
+              loading="lazy"
               className="h-28 w-auto object-contain mt-6"
             />
           </div>
