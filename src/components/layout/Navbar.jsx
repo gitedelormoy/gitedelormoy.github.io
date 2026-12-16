@@ -61,7 +61,7 @@ export default function Navbar() {
           {/* Logo */}
           <a href="/" className="flex items-center gap-2.5 group">
             <img
-              src="https://res.cloudinary.com/dpgmwola2/image/upload/v1785775632/gite-de-l-ormoy-logo-big-Icon_gp9vcy.png"
+              src="https://res.cloudinary.com/dpgmwola2/image/upload/q_auto,f_auto,w_128/v1785775632/gite-de-l-ormoy-logo-big-Icon_gp9vcy.png"
               alt="Logo Gîte de l'Ormoy"
               className="h-8 w-auto rounded-full group-hover:scale-105 transition-transform duration-300 shadow-sm"
             />
