@@ -4,7 +4,7 @@ description: "Cathédrale gothique classée UNESCO, palais Renaissance, centre h
 pubDate: 2024-09-03
 category: region
 readingTime: 4
-image: "https://www.gitedelormoy.fr/wp-content/uploads/2023/08/Gîte-de-lOrmoy-Photos-2023-Le-Gîte-de-lOrmoy-8.jpg"
+image: "https://res.cloudinary.com/dpgmwola2/image/upload/q_auto/f_auto/w_1600/v1775496823/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--8-min_zqfv9u.jpg"
 tags: ["bourges", "patrimoine", "culture", "unesco"]
 ---
 
