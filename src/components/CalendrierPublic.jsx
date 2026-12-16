@@ -17,8 +17,17 @@ const db = getFirestore(app);
 const MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const DAYS_FR = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
+// Date locale au format AAAA-MM-JJ. toISOString() convertit en UTC et décale
+// d'un jour en France (minuit à Paris = la veille à 22h ou 23h UTC).
+function toLocalIso(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 function isDateBlocked(date, reservations) {
-  const d = date.toISOString().slice(0, 10);
+  const d = toLocalIso(date);
   return reservations.some(r => d >= r.arrival && d < r.departure);
 }
 
@@ -112,7 +121,7 @@ export default function CalendrierPublic() {
             const date = new Date(currentYear, currentMonth, day);
             const isPast = isDatePast(date);
             const blocked = isDateBlocked(date, reservations);
-            const isToday = date.toISOString().slice(0, 10) === today.toISOString().slice(0, 10);
+            const isToday = toLocalIso(date) === toLocalIso(today);
 
             return (
               <div
