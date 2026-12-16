@@ -35,11 +35,11 @@ export default function HeroSection() {
             Sologne et Berry — 4 étoiles
           </p>
           <h1 className="font-heading font-light text-white leading-[0.95] mb-8">
-            <span className="block text-5xl md:text-7xl lg:text-8xl">Le Gîte</span>
+            <span className="block text-5xl md:text-7xl lg:text-8xl">Le Gîte</span>{' '}
             <span className="block text-5xl md:text-7xl lg:text-8xl italic text-white/90">de l'Ormoy</span>
           </h1>
           <p className="font-body text-white/65 text-sm md:text-base max-w-sm leading-relaxed mb-8">
-            Un havre de paix au coeur de la France, où le charme champêtre rencontre le confort moderne.
+            Un havre de paix au cœur de la France, où le charme champêtre rencontre le confort moderne.
           </p>
 
           {/* Badge climatisation */}

@@ -20,7 +20,7 @@ export default function Footer() {
           <div>
             <h3 className="font-heading text-3xl font-semibold mb-4">Le Gîte de l'Ormoy</h3>
             <p className="font-body text-sm leading-relaxed opacity-80">
-              Meublé de tourisme 4 étoiles au coeur de la Sologne et du Berry.
+              Meublé de tourisme 4 étoiles au cœur de la Sologne et du Berry.
               Un havre de paix où le charme champêtre rencontre le confort moderne.
             </p>
             <img

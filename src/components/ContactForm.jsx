@@ -46,7 +46,7 @@ function isHauteSaison(date) {
 
 function getSaison(date) {
   if (isHauteSaison(date)) return 'haute';
-  const iso = date.toISOString().slice(0, 10);
+  const iso = toIso(date);
   if (VACANCES_MOYENNES.some(v => iso >= v.start && iso < v.end)) return 'moyenne';
   return 'basse';
 }
@@ -64,14 +64,26 @@ const TARIFS = {
 const SAISON_LABEL = { basse: 'Basse saison', moyenne: 'Moyenne saison', haute: 'Haute saison' };
 const SAISON_COLOR = { basse: 'text-blue-600', moyenne: 'text-amber-600', haute: 'text-primary' };
 
+// Date locale au format AAAA-MM-JJ. toISOString() convertit en UTC et décale
+// d'un jour en France (minuit à Paris = la veille à 22h ou 23h UTC).
 function toIso(date) {
-  return date.toISOString().slice(0, 10);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+// 'AAAA-MM-JJ' -> minuit heure locale (new Date('AAAA-MM-JJ') donne minuit UTC)
+function parseLocal(value) {
+  if (value instanceof Date) return new Date(value);
+  const [y, m, d] = String(value).slice(0, 10).split('-').map(Number);
+  return new Date(y, m - 1, d);
 }
 
 function getDatesBetween(arrival, departure) {
   const dates = [];
-  const current = new Date(arrival);
-  const end = new Date(departure);
+  const current = parseLocal(arrival);
+  const end = parseLocal(departure);
   while (current < end) {
     dates.push(new Date(current));
     current.setDate(current.getDate() + 1);

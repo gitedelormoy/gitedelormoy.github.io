@@ -1,7 +1,7 @@
 import React from 'react';
 import { Wifi, Tv, UtensilsCrossed, Shirt, Heart, Car, Flame, AirVent, Baby, Zap, BookOpen } from 'lucide-react';
 const services = [
-  { icon: Wifi, label: 'WiFi Fibre haut debit' },
+  { icon: Wifi, label: 'WiFi Fibre haut débit' },
   { icon: Tv, label: 'Télévision' },
   { icon: UtensilsCrossed, label: 'Cuisine équipée' },
   { icon: Shirt, label: 'Lave linge' },
@@ -19,7 +19,7 @@ export default function ServicesSection() {
         <div className="flex items-end justify-between mb-16 flex-wrap gap-6">
           <h2 className="font-heading text-4xl md:text-5xl font-light text-foreground">
             Tout le confort<br />
-            <span className="italic text-primary">d'une maison de caractere</span>
+            <span className="italic text-primary">d'une maison de caractère</span>
           </h2>
           <a
             href="/services"

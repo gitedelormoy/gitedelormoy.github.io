@@ -4,7 +4,7 @@ description: "Forêts mystérieuses, étangs scintillants, châteaux secrets... 
 pubDate: 2024-06-15
 category: activites
 readingTime: 5
-image: "https://www.gitedelormoy.fr/wp-content/uploads/2015/02/Gîte-de-lOrmoy-Photos-2023-Le-Gîte-de-lOrmoy-15.jpg"
+image: "https://res.cloudinary.com/dpgmwola2/image/upload/q_auto/f_auto/w_1600/v1775496821/Gi%CC%82te_de_l_Ormoy_-_Photos_2023-Le_Gi%CC%82te_de_l_Ormoy--14-min_axmqnm.jpg"
 tags: ["sologne", "activites", "nature", "randonnee"]
 ---
 
